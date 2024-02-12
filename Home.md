@@ -29,7 +29,7 @@ To launch homing enter $X for unlock and then $H for homing:
 $X
 $H
 ```
-6. Set axis directions and values direction (positive/negative) for axis, and also soft limints and travel distances and so on:
+6. [ not sure ]Set axis directions and values direction (positive/negative) for axis, and also soft limints and travel distances and so on:
 
 https://github.com/gnea/grbl/blob/master/doc/markdown/settings.md
 
@@ -49,7 +49,8 @@ microsteps - look at CNC shield jumpers (it is either 1, 2, 4, 8, 16) Tip: Using
 
 Actually it is: 
 
-steps_per_mm = steps_per_rev * microstepping / PI*D_of_pullye =~67.906
+steps_per_mm = steps_per_rev * microstepping / PI*D_of_pullye 
+for my X =~71, for Y = 71
 
 
 Then test axis move:
@@ -62,13 +63,18 @@ G
 
 7. Set GRBL params:
 
-- steps per mm for X: ?
-- for Y: ?
+- steps per mm for X: 71
+- for Y: 71
 - max X:
 - max Y:
 
-8. Add micro servo. Connect S to Z+ on CNC Shield
-use modified spindle_control.h
+8. Enter ? (add image here):
+
+WCO -?, Ov-?, MPos-?
+X0 is actually +2mm from Home, and Y0 is 1mm from Home
+
+8. Add micro servo. Connect servo's S to Z+ on CNC Shield
+use modified spindle_control.h/spindle_control.c (useless-machines/src/grbl_replace)
 
 use this values to control min and max angle:
 
@@ -76,6 +82,8 @@ use this values to control min and max angle:
 #define PEN_SERVO_DOWN     16      
 #define PEN_SERVO_UP       31  
 ```
+
+
 
 To lift servo or down use:
 
@@ -85,10 +93,20 @@ M5 S200
 ```
 
 9. Add relay:
+To turn on or off relay use:
+
+```bash
+M3 S1200
+M5 S200
+```
 
 
-10. Add Spindle(DC-motor/Dremel) + Z-stepper:
+10. Add Spindle(DC-motor/Dremel) + Z-stepper + relay?:
 
 
 11. Big servo: 
 
+with separate power it kinda works with M3S200 once, but that's all
+
+
+12. 
