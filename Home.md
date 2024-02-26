@@ -45,6 +45,9 @@ steps_per_mm = (steps_per_revolution*microsteps)/mm_per_rev
 **steps_per_revolution** is a charactiristic of stepper motor - usually equal to 200
 microsteps - look at CNC shield jumpers (it is either 1, 1/2, 1/4, 1/8, 1/16) Tip: Using high microstep values (e.g., 1?) can reduce your stepper motor torque, so use the lowest that gives you the desired axis resolution and comfortable running properties. Default MLA config works ok with 1/16 and 1/8 at max speeds, but higher microstepping values give noticible jitter and step skip(?). 
 
+![microstepping](https://github.com/m112521/useless-machines/assets/85460283/d09e1468-595e-4bd9-841f-9ea365019792)
+
+
 **mm_per_rev** - measure traveled distance
 
 Actually it is: 
@@ -97,13 +100,14 @@ Depending on $10 status report mask settings, position may be sent as either:
 
 Set $10=1 to use MPos and $10=0 to use WPos
 
-
 (add image here):
 
 WCO (work coord offset) - is simply the sum of the work coordinate system, G92 offsets, and G43.1 tool length offsets.
 WCO values don't change often during a job once set and only require intermittent refreshing 
 
 **WPos  = MPos - WCO**  or  **MPos  = WPos + WCO**
+
+![wcopmos](https://github.com/m112521/useless-machines/assets/85460283/b7d1daf5-ab98-434e-b168-b124d58e04b0)
 
 Ov: N,M,L - Organized as feed, rapid, and spindle speed overrides in percent
 
