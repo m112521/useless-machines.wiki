@@ -43,7 +43,7 @@ $3=0
 steps_per_mm = (steps_per_revolution*microsteps)/mm_per_rev
 ```
 **steps_per_revolution** is a charactiristic of stepper motor - usually equal to 200
-microsteps - look at CNC shield jumpers (it is either 1, 2, 4, 8, 16) Tip: Using high microstep values (e.g., 16) can reduce your stepper motor torque, so use the lowest that gives you the desired axis resolution and comfortable running properties.
+microsteps - look at CNC shield jumpers (it is either 1, 1/2, 1/4, 1/8, 1/16) Tip: Using high microstep values (e.g., 1?) can reduce your stepper motor torque, so use the lowest that gives you the desired axis resolution and comfortable running properties. Default MLA config works ok with 1/16 and 1/8 at max speeds, but higher microstepping values give noticible jitter and step skip(?). 
 
 **mm_per_rev** - measure traveled distance
 
@@ -68,10 +68,44 @@ G
 - max X:
 - max Y:
 
-8. Enter ? (add image here):
+to print current settings enter $$:
+```bash
+# https://github.com/gnea/grbl/blob/master/doc/markdown/settings.md
+```
 
-WCO -?, Ov-?, MPos-?
-X0 is actually +2mm from Home, and Y0 is 1mm from Home
+to print hiddent settings (tool length, offsets etc) enter $#:
+```bash
+[G54:2.000,1.000,0.000] - X and Y offsets (WCO)
+[G55:0.000,0.000,0.000]
+[G56:0.000,0.000,0.000]
+[G57:0.000,0.000,0.000]
+[G58:0.000,0.000,0.000]
+[G59:0.000,0.000,0.000]
+[G28:0.000,0.000,0.000]
+[G30:0.000,0.000,0.000]
+[G92:0.000,0.000,0.000]
+[TLO:0.000] - tool length offset
+[PRB:0.000,0.000,0.000:0]
+```
+
+8. Enter ? to printcurrent machine status (position etc)
+
+Depending on $10 status report mask settings, position may be sent as either:
+
+- MPos:0.000,-10.000,5.000 - machine position or
+- WPos:-2.500,0.000,11.000 work position
+
+Set $10=1 to use MPos and $10=0 to use WPos
+
+
+(add image here):
+
+WCO (work coord offset) - is simply the sum of the work coordinate system, G92 offsets, and G43.1 tool length offsets.
+WCO values don't change often during a job once set and only require intermittent refreshing 
+
+**WPos  = MPos - WCO**  or  **MPos  = WPos + WCO**
+
+Ov: N,M,L - Organized as feed, rapid, and spindle speed overrides in percent
 
 8. Add micro servo. Connect servo's S to Z+ on CNC Shield
 use modified spindle_control.h/spindle_control.c (useless-machines/src/grbl_replace)
@@ -82,7 +116,6 @@ use this values to control min and max angle:
 #define PEN_SERVO_DOWN     16      
 #define PEN_SERVO_UP       31  
 ```
-
 
 
 To lift servo or down use:
@@ -101,8 +134,8 @@ M5 S200
 ```
 
 
-10. Add Spindle(DC-motor/Dremel) + Z-stepper + relay?:
-
+10. Add Spindle(Dremel) + Z-stepper + relay:
+- TBD
 
 11. Big servo: 
 
