@@ -24,7 +24,7 @@ HOMING_FORCE_SET_ORIGIN
 
 5. Open Serial Monitor and home:
 
-To launch homing enter $X for unlock and then $H for homing:
+To launch homing enter `$X` for unlock and then `$H` for homing:
 ```bash
 $X
 $H
@@ -71,7 +71,7 @@ G
 - max X:
 - max Y:
 
-to print current settings enter $$:
+to print current settings enter `$$`:
 ```bash
 # https://github.com/gnea/grbl/blob/master/doc/markdown/settings.md
 ```
