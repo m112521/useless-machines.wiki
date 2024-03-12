@@ -11,6 +11,13 @@ By default Z-axis homes first, and then X and Y at the same time. (You can free 
 // cahnge this way for 2-axis machine
 #define HOMING_CYCLE_0 ((1<<X_AXIS)|(1<<Y_AXIS))    // REQUIRED: First move Z to clear workspace.
 //#define HOMING_CYCLE_1 ((1<<X_AXIS)|(1<<Y_AXIS))  // OPTIONAL: Then move X,Y at the same time.
+
+To activate Z limit swiths commet this line (line 339 in config.h), because by default it is enabled:
+
+```bash
+// #define VARIABLE_SPINDLE // Default enabled. Comment to disable.
+```
+
 ```
 4. Set origin as (0,0) and positive axis values:
 
