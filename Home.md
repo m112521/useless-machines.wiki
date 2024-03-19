@@ -160,6 +160,14 @@ To activate Z limit swiths commet this line (line 339 in config.h), because by d
 
 // #define VARIABLE_SPINDLE // Default enabled. Comment to disable.
 ```
+Calculate steps per mm: https://zalophusdokdo.github.io/StepperMotorsCalculator/en/index.html
+
+Set Z step per mm:
+
+```bash
+$102=1600
+```
+
 
 11. Big servo: 
 
