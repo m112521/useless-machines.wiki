@@ -18,8 +18,8 @@ To activate Z limit swiths commet this line (line 339 in config.h), because by d
 ```c++
 // #define VARIABLE_SPINDLE // Default enabled. Comment to disable.
 ```
-
-And then connect swithc to cnc shield: S -> SpnEn, V -> GND 
+If Z, X&Y homing activated: S->+Z, V->GND
+Sometimes this works: S -> SpnEn, V -> GND 
  
 4. Set origin as (0,0) and positive axis values:
 
