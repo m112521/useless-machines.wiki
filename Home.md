@@ -20,6 +20,8 @@ To activate Z limit swiths commet this line (line 339 in config.h), because by d
 ```
 If Z, X&Y homing activated: S->+Z, V->GND
 Sometimes this works: S -> SpnEn, V -> GND 
+
+Also if Z is too mush micro it may requiere to increase homing pull-off. 
  
 4. Set origin as (0,0) and positive axis values:
 
