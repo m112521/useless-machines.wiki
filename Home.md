@@ -24,9 +24,13 @@ Sometimes this works: S -> SpnEn, V -> GND
 Also if Z is too mush micro it may requiere to increase homing pull-off:
 
 ```bash
-$27=10
+$27=5
 ``` 
 
+If false hard limit -> first homem then turn off hard limits:
+```bash
+$21=0
+```
 
 After all:
 
